@@ -1,130 +1,60 @@
-name: Windows Cloud PC - NXNative Ready
+name: macOS Cloud PC - VNC
 
 on:
   workflow_dispatch:
     inputs:
-      anydesk_password:
-        description: 'Senha para conectar no AnyDesk (mínimo 8 caracteres)'
+      vnc_password:
+        description: 'Senha para acessar o Mac via VNC'
         required: true
-        default: 'S3nh4F0rt3123!'
-      link_1:
-        description: 'Link 1 (NXNative v2.0.4 - já preenchido)'
-        required: false
-        default: 'https://github.com'
-      link_2:
-        description: 'Link 2 (Jogo / ROM - cole o link direto aqui)'
-        required: false
-        default: ''
-      link_3:
-        description: 'Link 3 (Arquivo extra / Chaves - opcional)'
-        required: false
-        default: ''
+        default: 'MacCloud123!'
 
 jobs:
   build:
-    name: Start Cloud PC
-    runs-on: windows-latest
+    name: Start macOS Cloud
+    runs-on: macos-latest
     timeout-minutes: 360
 
     steps:
-      - name: Instalar AnyDesk via Chocolatey
+      - name: Configurar Usuário e Habilitar VNC
         run: |
-          Write-Host "Instalando AnyDesk usando Chocolatey..."
-          choco install anydesk.install -y --no-progress --ignore-checksums
+          # Cria um usuário administrador chamado 'macuser'
+          sudo dscl . -create /Users/macuser
+          sudo dscl . -create /Users/macuser UserShell /bin/bash
+          sudo dscl . -create /Users/macuser RealName "Mac Cloud"
+          sudo dscl . -create /Users/macuser UniqueID 1001
+          sudo dscl . -create /Users/macuser PrimaryGroupID 80
+          sudo dscl . -create /Users/macuser NFSHomeDirectory /Users/macuser
+          sudo createhomedir -c -u macuser > /dev/null
+          sudo dscl . -passwd /Users/macuser "${{ github.event.inputs.vnc_password }}"
+          sudo dscl . -append /Groups/admin GroupMembership macuser
 
-      - name: Baixar Arquivos dos Links na Área de Trabalho
-        run: |
-          $desktop = "C:\Users\runneradmin\Desktop"
-          $links = @(
-            "${{ github.event.inputs.link_1 }}",
-            "${{ github.event.inputs.link_2 }}",
-            "${{ github.event.inputs.link_3 }}"
-          )
-
-          $contador = 1
-          foreach ($url in $links) {
-            if (-not [string]::IsNullOrWhiteSpace($url)) {
-              try {
-                $uri = [System.Uri]$url
-                $fileName = [System.IO.Path]::GetFileName($uri.LocalPath)
-                if ([string]::IsNullOrWhiteSpace($fileName)) {
-                  $fileName = "Arquivo_$contador.bin"
-                }
-
-                $destino = Join-Path $desktop $fileName
-                Write-Host "Baixando Link $contador ($fileName)..."
-                Invoke-WebRequest -Uri $url -OutFile $destino -UseBasicParsing
-
-                if ($fileName -like "*.zip") {
-                  $pastaDestino = Join-Path $desktop ([System.IO.Path]::GetFileNameWithoutExtension($fileName))
-                  Write-Host "Extraindo $fileName..."
-                  Expand-Archive -Path $destino -DestinationPath $pastaDestino -Force
-                  Remove-Item $destino -Force
-                }
-
-                Write-Host "Link $contador concluído!"
-              } catch {
-                Write-Warning "Não foi possível baixar o Link $contador : $_"
-              }
-            }
-            $contador++
-          }
-
-      - name: Configurar e Iniciar AnyDesk
-        run: |
-          $anydeskPath = "C:\Program Files (x86)\AnyDesk\AnyDesk.exe"
-          if (-not (Test-Path $anydeskPath)) {
-            $anydeskPath = "C:\Program Files\AnyDesk\AnyDesk.exe"
-          }
-
-          if (-not (Test-Path $anydeskPath)) {
-            Write-Error "ERRO: Executável do AnyDesk não encontrado."
-            exit 1
-          }
-
-          Start-Service -Name "AnyDesk" -ErrorAction SilentlyContinue
-          Start-Process -FilePath $anydeskPath
-          Write-Host "Aguardando o AnyDesk gerar o ID de rede..."
-          Start-Sleep -Seconds 15
-
-          $senha = "${{ github.event.inputs.anydesk_password }}"
-          echo $senha | & $anydeskPath --set-password
-          Start-Sleep -Seconds 5
-
-          $id = (& $anydeskPath --get-id) -join ""
+          # Ativa o Compartilhamento de Tela (VNC) nativo do macOS
+          sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart \
+            -configure -allowAccessFor -allUsers -privs -all
+          sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart \
+            -configure -clientopts -setvnclegacy -vnclegacy yes
           
-          if ([string]::IsNullOrWhiteSpace($id)) {
-            $confPath = "C:\ProgramData\AnyDesk\system.conf"
-            if (Test-Path $confPath) {
-              $idLine = Get-Content $confPath | Select-String "ad.anynet.id="
-              if ($idLine) {
-                $id = $idLine.ToString().Split("=").Trim()
-              }
-            }
-          }
+          # Define a senha VNC
+          echo "${{ github.event.inputs.vnc_password }}" | perl -we 'BEGIN { @k = unpack "C*", pack "H*", "1734516E8BA8C5E2FF1C39567390ADCA"}; $_ = <>; chomp; s/^(.{8}).*/$1/; @p = unpack "C*", $_; foreach (@k) { printf "%02X", $_ ^ (shift @p || 0) }; print "\n"' | sudo tee /Library/Preferences/com.apple.VNCSettings.txt > /dev/null
 
-          $idFormatado = ($id -replace '(.{3})', '$1 ').Trim()
+          # Inicia o serviço
+          sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart \
+            -activate -restart -console
 
-          Write-Host "=========================================="
-          Write-Host "ANYDESK PRONTO PARA CONEXAO!"
-          Write-Host "ID (Digite sem espaços): $idFormatado"
-          Write-Host "=========================================="
-
-      - name: Monitorar Sessão (Máximo 5h50m)
+      - name: Instalar e Iniciar Túnel (Ngrok)
+        env:
+          NGROK_AUTH_TOKEN: ${{ secrets.NGROK_AUTH_TOKEN }}
         run: |
-          $anydeskPath = "C:\Program Files (x86)\AnyDesk\AnyDesk.exe"
-          if (-not (Test-Path $anydeskPath)) {
-            $anydeskPath = "C:\Program Files\AnyDesk\AnyDesk.exe"
-          }
+          brew install ngrok/ngrok/ngrok
+          ngrok config add-authtoken $NGROK_AUTH_TOKEN
+          ngrok tcp 5900 --log=stdout > ngrok.log &
+          sleep 10
+          echo "=========================================="
+          echo "ENDEREÇO VNC PARA CONECTAR:"
+          grep -o "tcp://[^ ]*" ngrok.log | head -n 1
+          echo "Usuário: macuser"
+          echo "=========================================="
 
-          $tempoLimite = (Get-Date).AddMinutes(350)
-
-          while ((Get-Date) -lt $tempoLimite) {
-            $process = Get-Process -Name "AnyDesk" -ErrorAction SilentlyContinue
-            if (-not $process) {
-              Write-Host "AnyDesk fechou. Reiniciando..."
-              Start-Process -FilePath $anydeskPath
-            }
-            Start-Sleep -Seconds 60
-          }
-          Write-Host "Tempo limite da sessão atingido. Encerrando."
+      - name: Manter Sessão Ativa (Máximo 5h45m)
+        run: |
+          sleep 20700
