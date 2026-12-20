@@ -1,17 +1,176 @@
 # What PadMint still needs
 
 This page answers **"what do we still need to do for PadMint?"** Start here when
-continuing work. It was updated on **16 November 2026** for PadMint **0.6.6**. The platform
-counts below remain the 12 November snapshot; the dated release section records
-the newer release checks and open pull requests. Any PR that finishes an item below
-updates this page too.
+continuing work. **Where we are** (12 December 2026, PadMint **0.6.16**) is the
+first section; then what is built but not published. The platform counts under
+"Where it stands" remain the 12 November snapshot, and the dated sections after it
+are history with their evidence. Any PR that finishes an item below updates this
+page too.
+
+Montezuma’s Return! builds on Apple Silicon from the player’s U.S. V1.29W ISO.
+The three choices are Mac, iPhone/iPad and Nintendo 64. The N64 ZIP contains
+four cartridges for emulators. Physical console testing remains open.
 
 Evidence and history live in other files:
 
 - [WINDOWS.md](WINDOWS.md): the Windows evidence for each game
+- [TV-TESTS.md](TV-TESTS.md): the latest TV test pass, the open issues and what to retest on a TV
 - [COMPATIBILITY.md](COMPATIBILITY.md): the recipe matrix
 - [BUILD_ROUTE_COPY.md](BUILD_ROUTE_COPY.md): wording decisions
 - [ROADMAP.md](https://github.com/chrissotraidis/padmint/blob/main/docs/ROADMAP.md): longer-term ideas and earlier handoffs
+
+## Where we are (12 December 2026)
+
+Ask "where are we at?" and this section is the answer; the rest of the page has
+the detail and the evidence.
+
+- **Catalog audit, December 13.** The README help check now recognizes explicit
+  HTML anchors as well as headings. BlueWake 0.14.0 keeps `#install` above
+  its renamed download section. The catalog link and player app are unchanged.
+- **PadMint:** [0.6.16](https://github.com/chrissotraidis/padmint/releases/tag/v0.6.16)
+  is the latest release. The catalog audit reads all 36 published game recipes
+  with zero problems (plus 8 ready-made apps and paused EctoPad: 45 catalog
+  entries total), and `scripts/audit-catalog.py --windows-routes` passes across
+  all 8 Windows-route games with zero problems. PadMint 0.6.16 ships
+  [#314](https://github.com/chrissotraidis/padmint/pull/314) (unified build
+  route names and output glossary across EN, ES and PT),
+  [#315](https://github.com/chrissotraidis/padmint/pull/315) (Windows route
+  audit guardrail and offline `--repo` ownership check),
+  [#272](https://github.com/chrissotraidis/padmint/pull/272) (off-main-thread
+  iPad cover carousel, measured on physical iPad Pro at 106.8 ms first-6 /
+  507.1 ms all 113 faces / 94.7 MB / 29.0 ms max main-loop gap),
+  [#294](https://github.com/chrissotraidis/padmint/pull/294) (TV hint bar, Play
+  button, square boxes and text size),
+  [#172](https://github.com/chrissotraidis/padmint/pull/172) (iPhone SDK POSIX
+  file and dynamic-linking headers for off-Mac game modules),
+  [#168](https://github.com/chrissotraidis/padmint/pull/168) (local Android and
+  Windows build plan),
+  [#320](https://github.com/chrissotraidis/padmint/pull/320) (GitHub Cloud Build
+  for ETPad and OpenTTDPad),
+  [#321](https://github.com/chrissotraidis/padmint/pull/321) (GitHub Cloud Build
+  for SunPad and TheftPad), and
+  [#322](https://github.com/chrissotraidis/padmint/pull/322) /
+  [#323](https://github.com/chrissotraidis/padmint/pull/323) (SquirrelPad Linux
+  routes, AgePad installed-game metadata, and refreshed help links).
+- **Games:** every catalog game has a published release. On 11 December, the
+  non-TV fixes merged earlier in the day shipped as new GitHub Releases (all
+  release-gated and catalog-audited):
+  [Ottsel 0.1.7](https://github.com/chrissotraidis/ottsel/releases/tag/v0.1.7)
+  (ARM64 vector swizzles + LiveContainer VM `max_protection` compatibility for
+  [ottsel#17](https://github.com/chrissotraidis/ottsel/issues/17)),
+  [AgePad 0.1.4](https://github.com/chrissotraidis/agepad/releases/tag/v0.1.4)
+  (clean quit lifecycle),
+  [SquirrelPad 0.2.3](https://github.com/chrissotraidis/squirrelpad/releases/tag/v0.2.3)
+  (save export/import + Linux ARM64/x86-64 builds),
+  [AnnePad 0.2.6](https://github.com/chrissotraidis/annepad/releases/tag/v0.2.6)
+  (fragment eviction),
+  [SnapPad 0.2.5](https://github.com/chrissotraidis/snappad/releases/tag/v0.2.5)
+  (MIPS binutils retry + guide cleanup),
+  [SpaghettiPad 0.2.4](https://github.com/chrissotraidis/spaghettipad/releases/tag/v0.2.4),
+  [HarkinianPad 0.2.5](https://github.com/chrissotraidis/harkinianpad/releases/tag/v0.2.5),
+  [SunPad 0.4.1](https://github.com/chrissotraidis/sunpad/releases/tag/v0.4.1)
+  (NSO GameCube Bluetooth controller + controller disconnect crash fix from
+  [sunpad#94](https://github.com/chrissotraidis/sunpad/pull/94)),
+  and [Emerald Tablet 0.1.1 Preview 4](https://github.com/chrissotraidis/emeraldtablet/releases/tag/v0.1.1-preview.4)
+  (mission victory fix).
+  Six repos with merged TV/HDMI fixes (`etpad`, `kidpad`, `daggerpad`,
+  `meleepad`, `tribespad`, `goldenpad`) stay held from publishing until Chris
+  retests them on a TV with a controller; each repo now records that hold in its
+  own docs. Also merged on 11 December:
+  [bluewake#618](https://github.com/chrissotraidis/bluewake/pull/618) (Wind
+  Waker styled settings menu),
+  [bluewake#687](https://github.com/chrissotraidis/bluewake/pull/687) (Back+X/Y
+  controller save/load state),
+  [bluewake#695](https://github.com/chrissotraidis/bluewake/pull/695) (opt-in
+  HUD corner hide/fade), and
+  [kartpad#622](https://github.com/chrissotraidis/kartpad/pull/622) (Retro
+  Rewind comparison `.rkg` ghost transfer, superseding #375),
+  [bluewake#696](https://github.com/chrissotraidis/bluewake/pull/696) (texture
+  pack load status and loaded-texture count, #336),
+  [bluewake#697](https://github.com/chrissotraidis/bluewake/pull/697) (Windows
+  DXGI/PDH and macOS IOKit performance monitor sampling, #535),
+  [bluewake#698](https://github.com/chrissotraidis/bluewake/pull/698) (Linux
+  x86-64/ARM64 extractor-only iOS module source builds),
+  [bluewake#347](https://github.com/chrissotraidis/bluewake/pull/347) (Android
+  input recovery and `-Xcheck:jni` safety),
+  [RecompCore#39](https://github.com/chrissotraidis/RecompCore/pull/39) (Picto
+  Box cold-cache Metal fix),
+  [emeraldtablet#8](https://github.com/chrissotraidis/emeraldtablet/pull/8) +
+  [emeraldtablet#9](https://github.com/chrissotraidis/emeraldtablet/pull/9),
+  [ottsel#15](https://github.com/chrissotraidis/ottsel/pull/15) +
+  [ottsel#7](https://github.com/chrissotraidis/ottsel/pull/7),
+  [agepad#25](https://github.com/chrissotraidis/agepad/pull/25) +
+  [agepad#23](https://github.com/chrissotraidis/agepad/pull/23),
+  [sunpad#94](https://github.com/chrissotraidis/sunpad/pull/94) (superseding
+  #83), [tribespad#50](https://github.com/chrissotraidis/tribespad/pull/50) +
+  [tribespad#47](https://github.com/chrissotraidis/tribespad/pull/47),
+  [goldenpad#63](https://github.com/chrissotraidis/goldenpad/pull/63),
+  [snappad#12](https://github.com/chrissotraidis/snappad/pull/12),
+  [annepad#20](https://github.com/chrissotraidis/annepad/pull/20),
+  [meleepad#63](https://github.com/chrissotraidis/meleepad/pull/63),
+  [etpad#6](https://github.com/chrissotraidis/etpad/pull/6),
+  [kidpad#8](https://github.com/chrissotraidis/kidpad/pull/8),
+  [daggerpad#12](https://github.com/chrissotraidis/daggerpad/pull/12),
+  [harkinianpad#28](https://github.com/chrissotraidis/harkinianpad/pull/28),
+  [SpaghettiKart#1](https://github.com/chrissotraidis/SpaghettiKart/pull/1) +
+  [spaghettipad#29](https://github.com/chrissotraidis/spaghettipad/pull/29),
+  [altstore#5](https://github.com/chrissotraidis/altstore/pull/5), and the
+  release-unpause PRs
+  [bananapad#29](https://github.com/chrissotraidis/bananapad/pull/29),
+  [bearbirdpad#34](https://github.com/chrissotraidis/bearbirdpad/pull/34), and
+  [dinopad#27](https://github.com/chrissotraidis/dinopad/pull/27).
+- **Chris's iPad (iPad Pro 12.9-inch, 6th generation):** every catalog game is
+  at or ahead of its published release, including KartPad 0.8.13 (279), SunPad
+  0.4.0 (22) with #94, MeleePad 0.4.1 (47), the held TV builds, and the 11
+  December candidate builds (EmeraldTablet #8, AgePad #25, SquirrelPad #18,
+  AnnePad #26, Ottsel #15, TribesPad #50), and each answers its
+  padmint-<game> link. The PadMint library app on it is 0.6.15 (21) with
+  #272 + #294.
+- **Backups on the Mac:** one latest verified backup per game in
+  `~/.codex/private/ipad-backups-20261119/<game>` (its manifest.json names it),
+  and the library app's in `~/.codex/private/tv-rollout/staging/padmint-abrmqbd6`.
+  Older backups were deleted on 29 November. TribesPad's backup leaves out the
+  Vengeance game files, which come from `tribespad/ref/downloads/TribesVengeance.zip`.
+  DinoPad's ROM for local builds is `dinopad/ref/dino.z64`.
+- **Waiting on Chris:** the TV retest of the held builds ([TV-TESTS.md](TV-TESTS.md)
+  says what to check on each) and the [decisions](#decisions-only-chris-can-make)
+  at the end of this page.
+- **Next work without Chris:** the [queue](#the-queue-in-order), starting with
+  Windows and Linux routes; the open bugs listed under the table below.
+
+## To do: week of 7 December 2026
+
+1. **TV session (Chris).** Test the held builds in the table below on a TV with a controller, as [TV-TESTS.md](TV-TESTS.md) describes. Each one that passes is merged, released and player-checked, then its row leaves the table.
+2. **Windows tool builds (Chris decides).** Publishing PadMint's Windows IDO, binutils, Rabbitizer and asm-processor builds (decision 2 at the end of this page) unblocks SnapPad and AnnePad on Windows.
+3. **Library carousel ([#272](https://github.com/chrissotraidis/padmint/pull/272)).** Done: verified on physical iPad Pro and merged on 11 December.
+4. **Old drafts.** Done: [#168](https://github.com/chrissotraidis/padmint/pull/168) and [#172](https://github.com/chrissotraidis/padmint/pull/172) merged on 11 December.
+
+## Not published yet: come back to these
+
+Built and tested as far as possible without a TV, but **held** until Chris
+retests them on a TV (iPad connected to a TV, with a controller). Each one is
+installed on Chris's iPad and sits on a draft PR. When one passes the TV
+retest: merge its PR, bump the version if that version is already published,
+tag, run `scripts/player-check.sh` before and after, and move its row out
+of this table. What to test on the TV for each is in [TV-TESTS.md](TV-TESTS.md).
+
+| App | Built and on the iPad | PR | Fixes | Before release |
+|---|---|---|---|---|
+| MeleePad | 0.4.1 (47) (and `main` verified live on iPhone 14) | [meleepad#63](https://github.com/chrissotraidis/meleepad/pull/63) (merged; hold merged in [meleepad#86](https://github.com/chrissotraidis/meleepad/pull/86)) | TV orientations + v1.02 wait loops (#85) | 0.4.1 is published, so release after TV retest as 0.4.2 |
+| TribesPad | 0.3.2 (8) + #50 | [tribespad#47](https://github.com/chrissotraidis/tribespad/pull/47), [tribespad#50](https://github.com/chrissotraidis/tribespad/pull/50) (merged; hold in [tribespad#52](https://github.com/chrissotraidis/tribespad/pull/52)) | Tribes 2 crash on Play; TV display; Starsiege controller input | Release as 0.3.2 after TV retest |
+| KidPad | 2.0.1 (4) | [kidpad#8](https://github.com/chrissotraidis/kidpad/pull/8) (merged; hold in [kidpad#10](https://github.com/chrissotraidis/kidpad/pull/10)) | Screen flashing on the TV | The existing 2.0.1 tag points at the previous main: release as 2.0.2 after TV retest |
+| ETPad | 0.1.1 (3) | [etpad#6](https://github.com/chrissotraidis/etpad/pull/6) (merged; hold in [etpad#8](https://github.com/chrissotraidis/etpad/pull/8)) | Crash when the TV disconnects | 0.1.1 is published, so release as 0.1.2 after TV retest |
+| GoldenPad | 0.3.3 (22) | [goldenpad#63](https://github.com/chrissotraidis/goldenpad/pull/63) (merged; hold in [goldenpad#65](https://github.com/chrissotraidis/goldenpad/pull/65)) | Right-stick speed setting; TV display (#62, merged) | Release as 0.3.3 after TV retest |
+| DaggerPad | 0.1.1 (7) | [daggerpad#12](https://github.com/chrissotraidis/daggerpad/pull/12) (merged; hold in [daggerpad#14](https://github.com/chrissotraidis/daggerpad/pull/14)) | iPad controller scheme; TV display (#11, merged) | Release after TV retest |
+| KartPad | (TV change not built) | branch `codex/tv-extended-display-rebased` | TV orientations | 0.8.13 shipped without it; ship it with the next KartPad release |
+
+Also open:
+- **GoldenPad textures:** remains open with no fix yet.
+
+On 28 November every catalog game on Chris's iPad was at or ahead of its
+published release (KartPad 0.8.13 and SunPad 0.4.0 included), and each answers
+its padmint-<game> link.
+
 
 ## The goal
 
@@ -38,30 +197,30 @@ An Intel Mac builds only KartPad itself (its recipe is the only one declaring
 which Sideloadly installs from an Intel Mac too. Earlier versions of this page
 counted only Apple Silicon Macs under "Mac".
 
-The Mac's one miss is **AgePad**: 6 of its 8 pinned Steam files no longer match
-an installed Steam, so v0.1.0 stops after Steam updates (reproduced on 8
-November). [agepad#15](https://github.com/chrissotraidis/agepad/pull/15) fixes it
-for 0.1.1: the build downloads the pinned Steam for Mac libraries from Valve
-instead of reading the installed Steam, and the player check passed with it in
-21 s. Its release waits for an iPad run of a 0.1.1 build. HaloPad's `actool`
+The Mac's one miss was **AgePad**: 6 of its 8 pinned Steam files no longer matched
+an installed Steam, so v0.1.0 stopped after Steam updates (reproduced on 8
+November). [AgePad 0.1.2](https://github.com/chrissotraidis/agepad/releases/tag/v0.1.2)
+(4 December) downloads the pinned Steam for Mac libraries from Valve and is made
+for the 29 November game update; it ran on the iPad and its player check passed. HaloPad's `actool`
 failure ([#220](https://github.com/chrissotraidis/padmint/issues/220)) is fixed
 in [HaloPad 0.3.14](https://github.com/chrissotraidis/projectreach/releases/tag/v0.3.14)
 (5 November).
 
 The Windows counts break down as follows:
 
-- 9 games build locally, all experimental and all built by a maintainer only on
+- 8 games build locally, all experimental and all built by a maintainer only on
   Windows 11 ARM64. Their recipes also declare Windows x64, but no maintainer's
   build has run on a native x64 PC (a BlueWake contributor built and played an
-  x64 copy). SunPad (0.3.0, 10 November) is the first whose Windows-built copy
-  a maintainer has played on an iPad.
+  x64 copy). SunPad 0.3.0 (10 November) was the first whose Windows-built copy
+  a maintainer played on an iPad. SunPad 0.4.0's new engine builds only on a
+  Mac for now.
 - 17 build on GitHub's Mac.
 - All 8 ready-made apps install with Sideloadly.
-- 5 games still need an Apple Silicon Mac: SnapPad, AnnePad, Ottsel, AgePad
-  and NightPad. HaloPad's Custom Edition also needs a Mac.
+- 6 games still need an Apple Silicon Mac: SnapPad, AnnePad, Ottsel, AgePad,
+  NightPad and SunPad. HaloPad's Custom Edition also needs a Mac.
 
-Linux can build KartPad and SunPad locally (x64 and ARM64 in their published
-recipes, experimental) and can start the same cloud builds.
+Linux can build KartPad locally (x64 and ARM64 in its published recipe,
+experimental) and can start the same cloud builds.
 
 **Linux test builds, 8 November.** The six N64 and GameCube Windows routes also
 build on Linux with a two-line recipe change: the Windows module steps run on
@@ -83,8 +242,9 @@ generator tools natively, the same reason Windows asks for Visual Studio.
 
 Times include fresh tool downloads on ARM64 but not on x86-64, so they don't
 compare. Players get Linux for each game with its next release, whose recipe
-PadMint reads; those six PRs remain open as of 16 November. The two published local Linux
-routes counted above are KartPad and SunPad. No Linux-built
+PadMint reads; all six PRs merged to their respective `main` branches on
+10 December 2026 (not yet published in new game releases). The published local Linux
+route counted above is KartPad's (SunPad's ended with 0.4.0). No Linux-built
 copy has been played on a device, and no run used a native Linux PC.
 
 ## Display and touch releases — 16 November 2026
@@ -97,6 +257,21 @@ SnapPad, SpaghettiPad, StarshipPad, TribesPad, UTP and VaultPad. Every attached
 file passed PadMint's audit and the private reference gate before publication.
 HaloPad 0.3.16 and PeonPad preview.2 were already live. These are release/build
 results; physical TV and controller acceptance is still pending.
+
+## TV test pass — 26 November 2026
+
+Every port was played on an iPad connected to a TV with a controller. Twelve
+passed and shipped on 27 November (DevilTouch, VaultPad, CaesarPad, PeonPad,
+RAtouch, SquirrelPad, ETPad, BearBirdPad, OpenTTDPad, BananaPad, DinoPad,
+Emerald Tablet), and the TV changes for DaggerPad, AgePad and GoldenPad are
+merged. On 28 November each open issue got a fix on a draft PR: MeleePad's load
+speed, the Tribes 2 crash, KidPad's flashing (plus an ETPad crash on TV
+disconnect found in the logs), AgePad's first-launch exit, GoldenPad's
+right-stick speed, DaggerPad's controller scheme and the PadMint logo. Tribes,
+KidPad, AgePad, GoldenPad, PadMint, MeleePad, ETPad and DaggerPad are on the
+iPad. AgePad's black screen on quit is still open, and RAtouch's sidebar needs
+only a TV check.
+[TV-TESTS.md](TV-TESTS.md) has what Chris retests on the TV for each.
 
 Post-publish checks use `scripts/player-check.sh` from PadMint main, Apple's
 Python 3.9, no source checkout and an empty PadMint folder. All 22 original
@@ -112,8 +287,8 @@ compiler probe; all five release assets passed both gates. After space was
 freed, DarkPad 0.1.1 passed its clean local player check on 16 November in
 about seven minutes, using PadMint main `3bbf6c0`.
 The other earlier failures were network failures and passed on retry.
-SnapPad's binutils download does not retry interrupted partial transfers; a
-small robustness fix remains a separate follow-up.
+SnapPad's binutils download retry robustness fix merged on 10 December in
+[snappad#22](https://github.com/chrissotraidis/snappad/pull/22).
 
 The live catalog audit checked all 41 entries with zero problems.
 
@@ -138,11 +313,12 @@ Release state rechecked on GitHub:
   [kartpad#574](https://github.com/chrissotraidis/kartpad/pull/574) is merged.
   Physical-device acceptance remains separate.
 - **AgePad 0.1.1:** [agepad#15](https://github.com/chrissotraidis/agepad/pull/15)
-  is still a draft awaiting an iPad match. Merge with main's display fix, rebuild
-  the base app, publish and run the player check after that acceptance.
-- **EctoPad:** [#10](https://github.com/chrissotraidis/ectopad/pull/10) and stacked
-  [#11](https://github.com/chrissotraidis/ectopad/pull/11) remain open. Private
-  upstream mirrors and missing licenses still block the proposed public release.
+  is merged (29 November recheck), but AgePad's latest release is still v0.1.0.
+  Releasing 0.1.1 waits with the held TV fix
+  ([agepad#20](https://github.com/chrissotraidis/agepad/pull/20)).
+- **EctoPad:** [#10](https://github.com/chrissotraidis/ectopad/pull/10) is merged
+  and stacked [#11](https://github.com/chrissotraidis/ectopad/pull/11) is closed
+  (29 November recheck). EctoPad stays paused in the catalog.
 - **Touch-only drafts:** GoldenPad 0.3.2, MeleePad 0.3.1, SunPad 0.3.2,
   SquirrelPad 0.2.1 and Ottsel 0.1.1 were authorized and published on 16 November
   JST. All 14 assets passed both gates, their recipes match the release commits
@@ -160,14 +336,14 @@ No Chromebook has been tested, and the README says so. The answer below follows
 from the routes that exist.
 
 - **Browser only** (Linux not turned on, or a school or work Chromebook that
-  blocks it): the player can start GitHub Cloud Build for the 17 cloud games
+  blocks it): the player can start GitHub Cloud Build for the 21 cloud games
   with a free GitHub account. Installing the resulting `.ipa` needs a Windows PC
   or Mac, because Sideloadly has no ChromeOS or Linux version.
   [KartPad's Android download](https://github.com/chrissotraidis/kartpad/releases/latest)
   should install on a Chromebook that runs Android apps.
 - **With ChromeOS's Linux turned on:** PadMint for Linux should run (it needs
   Python 3.9+ and Git). The player then gets the Linux routes: KartPad locally,
-  plus the 17 cloud builds. KartPad's first build needs about 12 GB free on a
+  plus the 21 cloud builds. KartPad's first build needs about 12 GB free on a
   Mac, and Linux probably needs about as much, which is a lot for a cheap
   Chromebook. Many cheap Chromebooks have ARM chips. Full game builds have now
   passed on Linux ARM64 in containers (see the table above), but not on a
@@ -204,7 +380,7 @@ A game counts as done when its published recipe declares Windows hosts,
 | SnapPad | [snappad#12](https://github.com/chrissotraidis/snappad/pull/12) uses a private tool bundle | PadMint publishes its Windows IDO, binutils, Rabbitizer and asm-processor builds (**needs Chris's approval**). SnapPad's release pause still applies |
 | AnnePad | [annepad#20](https://github.com/chrissotraidis/annepad/pull/20) built the ROM-to-module step on Windows in 25 min | The same tool publication, then the shell, recipe and device check |
 | Ottsel | [ottsel#7](https://github.com/chrissotraidis/ottsel/pull/7): Windows output matches the Mac byte for byte | Device-check the changed Mac output, then a game-free app with a private game library |
-| AgePad | Broken on Mac too (stale Steam pins) | Release [agepad#15](https://github.com/chrissotraidis/agepad/pull/15) for the Mac first, then the Mac game files via SteamCMD on Windows |
+| AgePad | Builds on Mac again since 0.1.2, which downloads the pinned Steam for Mac from Valve (3 December) | The Mac game files via SteamCMD on Windows |
 | NightPad | Added in 0.5.30; its recipe declares only Mac | Finish its iPad gameplay check first, then assess a Windows route |
 | HaloPad Custom Edition | Converts the PC game with Wine and Mac tools | No Windows design yet. The Xbox edition is covered by HaloPad's own GitHub workflow |
 
@@ -235,37 +411,29 @@ GitHub's Mac keeps these games available from Windows.
 ### 5. UI text that makes sense everywhere
 
 Words players see live in [`padmint/say.py`](https://github.com/chrissotraidis/padmint/blob/main/padmint/say.py) (English,
-Spanish and Portuguese). A review of the 0.5.29 English strings found these
-problems:
+Spanish and Portuguese). [BUILD_ROUTE_COPY.md](BUILD_ROUTE_COPY.md#canonical-glossary)
+now holds the short canonical glossary, and `padmint/say.py`, catalog route
+tags, the README, `scripts/audit-catalog.py` and the UI tests all use it:
 
-- **One name per route.** Each route currently goes by several names. Pick one
-  for each and use it in tabs, tags, buttons, cards, the README and the CLI.
-  The README already leads with *Build on this computer*, *Build on GitHub's
-  Mac* and *Download the app*.
-
-  | Route | Names in the UI today |
-  |---|---|
-  | Local | **Build here** (tab and library button), *Built locally on this computer*, *Local build on {host}*, *Build on this Windows PC* |
-  | Cloud | **GitHub Cloud Build** (tab and tag), *Build on GitHub's Mac*, *GitHub build available*, *GitHub's hosted Mac*, *a temporary macOS machine* |
-  | Needs a Mac | *Apple Silicon Mac*, *Needs Apple Silicon Mac*, *Requires Apple Silicon*, *Other build computer*, *Build it on another computer*, *Other routes* |
-  | Ready-made | *Ready-made apps*, *No build needed*, *Get the app*, *Download the app*, *ready-to-play app* |
-
-- Fixed on main after 0.5.30 ([#236](https://github.com/chrissotraidis/padmint/pull/236)),
-  in all three languages: the home page now says *Your game file stays on this
-  computer* where it wrongly promised *Runs only on this computer* (false for the
-  17 games built on GitHub's Mac). Ready-made apps are called iPad apps
-  everywhere (seven of the eight run on iPad only; Emerald Tablet also runs on
-  iPhone). `why_2` names KartPad's ready-to-play download as Android, and
-  `update_help` tells Mac and Linux players to use the version button.
-- **GitHub steps are already numbered.** Rechecked on 16 November: English,
-  Spanish and Portuguese each supply five steps, rendered as an ordered list.
-  The earlier paragraph-only item was stale.
-- **"Copy", "app", "build" and ".ipa" are used interchangeably** for what the
-  player gets. Decide when each word is used and apply that everywhere.
-
-**Done when** [BUILD_ROUTE_COPY.md](BUILD_ROUTE_COPY.md) holds a short glossary,
-and the pages served for Apple Silicon Mac, Intel Mac, Windows and Linux are
-checked in all three languages.
+- **One name per route** in tabs, tags, buttons, cards, the README and the CLI:
+  - Local build: **Build on this computer** (with game-page headings naming the
+    exact host: *Build on this Mac*, *Build on this Windows PC*, *Build on this
+    Linux computer*).
+  - Cloud build: **Build on GitHub's Mac** (with sub-route qualifiers such as
+    *(Xbox edition)* or *(experimental)*).
+  - Unavailable on this computer: **Needs an Apple Silicon Mac** (Apple
+    Silicon-only games) and **Needs another computer** (exact-host or mixed
+    off-Mac tabs and tags).
+  - Ready-made download: **Download the app** (route label) and **ready-made
+    app** (prose noun).
+- **One meaning per output word:** **app** (installed program or base app),
+  **copy** (your personal output or the original game you own), **build** (the
+  compiling process), and **.ipa** (the lowercase iPhone/iPad installer file).
+  Spanish also uses *esta computadora* consistently and avoids mixing
+  *aplicación*/*aplicativo* with *app*.
+- **Verified:** `tests/test_say.py` (`RouteGlossaryTests`) checks rendered
+  `ui.player_data(lang)` output for Apple Silicon Mac, Intel Mac, Windows x64
+  and Linux x64 in English, Spanish and Portuguese.
 
 ### 6. Game updates and previews
 
@@ -284,6 +452,11 @@ needs, the game file it asks for, its install steps or its card art.
 
 Recent completion:
 
+- **ETPad joined the catalog** in PadMint 0.6.10 (18 November) and SunPad 0.4.0
+  in 0.6.11 (28 November). The Choose-file fix
+  ([#296](https://github.com/chrissotraidis/padmint/pull/296)) shipped in 0.6.11,
+  so [#295](https://github.com/chrissotraidis/padmint/issues/295) can be closed.
+
 - **DarkPad 0.1.1 catalog reconciliation (16 November).** Its published recipe
   includes an experimental Mac Catalyst target, while its player documentation
   directs Mac users to a source build. The catalog records that target as
@@ -297,7 +470,7 @@ Recent completion:
 
 Still open:
 
-- **Download-only previews (16 November, pending the next PadMint release).**
+- **Download-only previews (shipped in 0.6.7).**
   The download button already opens the full releases page, including previews;
   the computer app's version lookup was still using stable-only `/releases/latest`.
   It now reads the newest public release with an attached IPA, including previews,
@@ -307,24 +480,37 @@ Still open:
   offline cases. Installed app versions often omit preview/build suffixes, so
   same-version preview revisions still need manual comparison on the release page.
   The iPad library does not install updates or verify installed game versions.
-- **A game update can silently break a Windows route.** The player check runs
-  on a Mac, and the daily catalog check reads recipes without building. Add a
-  Windows build to the release checklist (or CI) of each game with a Windows
-  route.
+- **Windows route guardrail (audit + CI + player-check).** `scripts/audit-catalog.py`
+  now verifies every declared Windows route's steps, tool downloads in
+  `tools.lock.json` (`windows-x86_64` and `windows-arm64`), `ios_module` /
+  `published_app` contract, Windows-compatible step commands, and `{repo}/...`
+  script presence at the tagged release (and in local `--recipe` pre-tag checks).
+  `.github/workflows/catalog-check.yml` also runs `audit-catalog.py --windows-routes`
+  on `windows-latest`, and `scripts/player-check.sh` reminds maintainers to verify
+  a Windows build for games with a Windows route. Full game compilation on Windows
+  still needs a player's own game file, so per-game Windows release builds remain
+  a manual verification step.
 
 ### 7. Ownership check for `build --repo`
 
 Normal library, `make`, `get` and cached-source routes reject removed games.
-The local-recipe path now also refuses the known removed IDs `melee-pc` and
-`melee-pc-padmint` before reading a recipe (16 November; pending the next release).
-This covers `build --repo` and other commands using the same manifest lookup.
-Synthetic tests verify rejection and preserve new-recipe development with both
-`padmint.json` and legacy `padforge.json`.
+`padmint/manifest.py` (`check_repo_ownership`, called by `manifest_for` before
+reading a local recipe, planning, downloading or executing) now enforces
+ownership offline for `--repo` checkouts across `build`, `plan`, `doctor` and
+`tools`:
 
-Still open: a broader ownership check for unknown local recipes. The removed-ID
-guard is not proof that another recipe belongs to Chris. Keep new own-port
-recipe development possible (see the
-[roadmap](https://github.com/chrissotraidis/padmint/blob/main/docs/ROADMAP.md#next-implementation-pass)).
+- Refuses removed game IDs (`melee-pc`, `melee-pc-padmint`) by argument,
+  manifest ID or Git remote slug.
+- Inspects local Git remotes offline (including Git worktrees and local clone
+  chains such as `scripts/player-check.sh`): any non-local remote must belong to
+  `chrissotraidis` on GitHub, and for catalogued games it must match the
+  catalog's `repo_url`.
+- Preserves existing-port local edits and uncatalogued new own-port recipe
+  development (both `chrissotraidis/*` remotes and offline local-only checkouts
+  with no remotes yet), in both `padmint.json` and legacy `padforge.json`.
+- Covered by synthetic tests in `tests/test_catalog_ownership.py` (unknown and
+  retired IDs, mismatched/third-party origins, existing-port edits, uncatalogued
+  own-port fixtures, worktrees, local clones and offline CLI planning).
 
 ### 8. Small items and drafts to reconcile
 
@@ -339,6 +525,10 @@ recipe development possible (see the
   Still open: the eight ready-made apps need the link in their own repositories, games
   installed earlier show up only after a rebuild, and iOS 27 lets an app check at most
   25 links, so six games say *Tap Play to check*.
+  A ready-made app whose catalog entry has `"answers_link": true` now gets its link in
+  the library, after the 25 checked links of PadMint-built games (19 November: all
+  eight ready-made apps, whose current iPad builds answer `padmint-<game>://`). They
+  say *Tap Play to check* until opened once from PadMint.
 - **A SunPad 0.2.3 player's rebuild stopped with "Backend has local changes"**
   (7 November) without saying what changed. PadMint 0.5.31 did not reproduce it
   on an M3 Max: a first build (35 min), an interrupted dependency download and a
@@ -381,22 +571,33 @@ recipe development possible (see the
   Third round (15 November): A plays and View opens a game's page, the right
   stick turns boxes, a touch hides the selection without pulling the page back,
   and the game page is tidier. Simulator only: check it on the iPad.
-- Replace HarkinianPad's card art (`art/harkinianpad.png`, still the old
-  ship's wheel) with the blue ocarina from
-  [harkinianpad#41](https://github.com/chrissotraidis/harkinianpad/pull/41):
-  a 144×144 PNG made from HarkinianPad's `assets/AppIcon.appiconset/AppIcon.png`,
-  to ship in a PadMint release. HarkinianPad v0.2.3 published the new icon on
-  15 November; the PadMint card-art change is still pending.
+- HarkinianPad's card art (`art/harkinianpad.png`) is now the blue ocarina from
+  [HarkinianPad v0.2.3](https://github.com/chrissotraidis/harkinianpad/releases/tag/v0.2.3)
+  ([harkinianpad#41](https://github.com/chrissotraidis/harkinianpad/pull/41)), a
+  144×144 PNG made from HarkinianPad's `assets/AppIcon.appiconset/AppIcon.png`.
+  Shipped in 0.6.8.
+- A finished step's summary (such as *You add it inside the app after
+  installing*) now wraps instead of being cut off with "…" (shipped in 0.6.8).
 - MaskPad's card art (`art/maskpad.png`) is now the crescent moon with a
   controller from [MaskPad v0.2.3](https://github.com/chrissotraidis/maskpad/releases/tag/v0.2.3)
   ([maskpad#26](https://github.com/chrissotraidis/maskpad/pull/26)), a 144×144
-  PNG made from MaskPad's `ios/IconSource.png`. The iPhone/iPad library loads
-  it from `main` already; the Mac app shows it from the next PadMint release.
+  PNG made from MaskPad's `ios/IconSource.png`. Shipped in 0.6.6.
 - [#172](https://github.com/chrissotraidis/padmint/pull/172): iPhone SDK headers
-  for game modules (draft). It belongs to step 3 and waits for the first game
-  that needs it.
+  for game modules. Merged on 11 December and shipped in PadMint 0.6.16.
 - [#168](https://github.com/chrissotraidis/padmint/pull/168): plan for KartPad
-  Android and BlueWake Windows built locally. Reconcile it with item 9.
+  Android and BlueWake Windows built locally. Merged on 11 December and shipped
+  in PadMint 0.6.16 (`docs/plan-local-android-and-windows-builds.md`).
+- [#272](https://github.com/chrissotraidis/padmint/pull/272): iPad library covers
+  off the main thread and a faster 3D carousel. Verified on physical iPad Pro,
+  merged on 11 December alongside `#294`, and shipped in PadMint 0.6.16 (build 22).
+- The six Linux recipe PRs in "Where it stands" (`bearbirdpad#29`, `goldenpad#54`,
+  `bananapad#24`, `squirrelpad#11`, `dinopad#22`, `meleepad#60`) merged to their
+  respective `main` branches on 10 December 2026. `SquirrelPad 0.2.3` shipped
+  Linux ARM64/x86-64 on 11 December (`padmint#323`); `bananapad`, `bearbirdpad`,
+  and `dinopad` are clean to release next, while `goldenpad` and `meleepad` wait
+  on TV retests (device check and native Linux PC run still open). `AgePad 0.1.4`
+  shipped `agepad#13` and `catalog/agepad.json` now sets
+  `"player_game_file": "installed"` (`padmint#323`).
 
 ### 9. Later: games for desktops and Android
 

@@ -5,28 +5,36 @@
 <h1 align="center">PadMint</h1>
 
 <p align="center">
-  <strong>Build your own iPhone, iPad and Mac copy of a game from your own game file.</strong>
+  <strong>Build the Pad game ports from your own game files, then play them from one library on your iPhone or iPad.</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/chrissotraidis/padmint/releases/latest"><img alt="Latest PadMint" src="https://img.shields.io/github/v/release/chrissotraidis/padmint?label=PadMint&color=34C759"></a>
-  <img alt="Windows, Mac and Linux" src="https://img.shields.io/badge/runs%20on-Windows%20%7C%20Mac%20%7C%20Linux-0A84FF">
+  <img alt="Builder: Windows, Mac and Linux" src="https://img.shields.io/badge/builder-Windows%20%7C%20Mac%20%7C%20Linux-0A84FF">
+  <img alt="Library: iPhone and iPad" src="https://img.shields.io/badge/library-iPhone%20%7C%20iPad-5E5CE6">
   <img alt="Game files not included" src="https://img.shields.io/badge/game%20files-not%20included-FF453A">
   <a href="https://discord.gg/xwHfUD2bxW"><img alt="Discord" src="https://img.shields.io/badge/Discord-ask%20for%20help-5865F2?logo=discord&amp;logoColor=white"></a>
 </p>
 
-PadMint is a free app that builds the Pad game ports (KartPad, BlueWake, HaloPad
-and three dozen more) for your iPhone, iPad, Mac or Android phone. You pick a game, give
-it your own disc image or ROM when the game needs one, and PadMint downloads the
-source and free tools, builds your copy and tells you how to install it.
+PadMint is two free apps that work together:
 
-PadMint contains no games, and your game file never leaves your computer. Once
-your games are on your iPhone or iPad, the
-[PadMint app](#padmint-on-your-iphone-or-ipad) keeps them in one library.
+- **The builder** runs on your Windows PC, Mac or Linux computer. You pick one of
+  the Pad game ports (KartPad, BlueWake, HaloPad and three dozen more), give it
+  your own disc image or ROM when the game needs one, and PadMint downloads the
+  port's source and free tools, builds your copy for iPhone, iPad, Mac or Android
+  and tells you how to install it.
+- **The library** runs on your iPhone or iPad. It gathers every game you've
+  installed into one home screen of box art, as a grid, a carousel of 3D boxes or
+  a list, and opens each one with a Play button or a game controller.
 
 <p align="center">
-  <img src="docs/images/padmint-library.jpg" width="820" alt="PadMint on a Mac: the sidebar with My games, Updates, All games, devices and Storage, and the game library with search, a systems menu and groups">
+  <img src="docs/images/padmint-library.jpg" width="520" alt="The PadMint builder on a Mac: the sidebar with My games, Updates, All games, devices and Storage, and the game library with search, a systems menu and groups">
+  &nbsp;
+  <img src="docs/images/padmint-ios-library.jpg" width="219" alt="The PadMint library on an iPad: a Continue Playing banner with a Play button, a Your games row and the All games grid, with a green check mark on each installed game">
 </p>
+<p align="center"><sub>Left: the builder on a Mac. Right: the library on an iPad.</sub></p>
+
+PadMint contains no games, and your game file never leaves your computer.
 
 ## Quick start
 
@@ -58,9 +66,9 @@ copy**. A first build takes from a few minutes to a few hours.
 ([steps below](#install-on-iphone-or-ipad)). The page also explains Mac and
 Android installs.
 
-**5. Optional: add the PadMint app** to the same iPhone or iPad
+**5. Add the PadMint library** to the same iPhone or iPad
 ([steps below](#padmint-on-your-iphone-or-ipad)). It lines up every game you've
-installed in one library, each with a Play button.
+installed in one place, each with a Play button.
 
 **Updating PadMint:** on a Mac or Linux, click the version button at the bottom
 of the sidebar when it offers an update. On Windows, download the ZIP again,
@@ -76,7 +84,7 @@ release with an IPA, including previews. Read the release notes and verify its
 checksum before installing. Normal game builds keep their existing latest-release
 recipe selection; PadMint itself follows stable releases.
 
-## How it works
+## How the builder works
 
 No PadMint download contains a game. Each Pad port is open source code without
 the game in it, and PadMint combines that code with your own copy of the game on
@@ -116,12 +124,12 @@ that work on the computer you're using:
 
 | Your computer | Builds here | Builds on GitHub's Mac |
 |---|---|---|
-| **Mac with Apple Silicon** (M1 or newer) | All 32 games for iPhone/iPad, 12 of them also as Mac apps, and Lemonade Remixed for Mac | 17 games, under **Other ways to build** |
-| **Windows PC** | 9 games, experimental | 17 games |
-| **Linux** | KartPad and SunPad, experimental | 17 games |
-| **Intel Mac** | KartPad, experimental | 17 games |
+| **Mac with Apple Silicon** (M1 or newer) | All 36 games for iPhone/iPad, 12 of them also as Mac apps, plus Lemonade Remixed for Mac and one N64 build | 21 games, under **Other ways to build** |
+| **Windows PC** | 8 games, experimental | 21 games |
+| **Linux** | KartPad and SquirrelPad, experimental | 21 games |
+| **Intel Mac** | KartPad, experimental | 21 games |
 | **Android phone**, no computer | KartPad's game data, [experimental](docs/GUIDE.md#android-phone-only-experimental) | — |
-| **Chromebook** (untested) | With Linux turned on, the same as Linux | 17 games |
+| **Chromebook** (untested) | With Linux turned on, the same as Linux | 21 games |
 
 The ready-made apps install from any Windows PC or Mac. Installing on an iPhone
 or iPad needs Sideloadly on a Windows PC or Mac, so Linux and Chromebook players
@@ -141,7 +149,7 @@ column works from any computer with a browser.
 
 | Port | Game | Apple Silicon Mac | Windows PC | GitHub's Mac |
 |---|---|---|---|---|
-| AgePad | Age of Empires II: DE (Steam) | ✓ ¹ | — | — |
+| AgePad | Age of Empires II: DE (Steam) | ✓ | — | — |
 | AnnePad | Pokémon Stadium (N64) | ✓ + Mac app | — | — |
 | BallPad | Super Mario Strikers (GameCube) | ✓ | — | ✓ |
 | BananaPad | Donkey Kong 64 (N64) | ✓ | Exp. | — |
@@ -151,35 +159,37 @@ column works from any computer with a browser.
 | BlueWake | The Legend of Zelda: The Wind Waker (GameCube) | ✓ | Exp. | — |
 | BrawlerPad | Super Smash Bros. (N64) | ✓ + Mac app | — | ✓ |
 | CTRPad | Crash Team Racing (PlayStation) | ✓ + Mac app | — | ✓ |
-| DarkPad | Perfect Dark (N64) | ✓ | — | Exp. ² |
+| DarkPad | Perfect Dark (N64) | ✓ | — | Exp. ¹ |
 | DinoPad | Dinosaur Planet (N64 prototype) | ✓ | Exp. | — |
+| ETPad | Wolfenstein: Enemy Territory (ET: Legacy) | ✓ | — | ✓ |
 | F0X | F-Zero X (N64) | ✓ + Mac app | — | ✓ |
 | GalaxyPad | Super Mario Galaxy (Wii) | ✓ | — | ✓ |
 | GoldenPad | GoldenEye 007 (N64) | ✓ | Exp. | — |
-| HaloPad | Halo: Combat Evolved (Xbox) or Custom Edition (PC) | ✓ + Mac app | — | Xbox edition ³ |
+| HaloPad | Halo: Combat Evolved (Xbox) or Custom Edition (PC) | ✓ + Mac app | — | Xbox edition ² |
 | HarkinianPad | The Legend of Zelda: Ocarina of Time (N64) | ✓ | — | ✓ |
-| KartPad | Mario Kart Wii (Wii) | ✓ + Mac app | Exp., also Android data ⁴ | — |
+| KartPad | Mario Kart Wii (Wii) | ✓ + Mac app | Exp., also Android data ³ | — |
 | MaskPad | The Legend of Zelda: Majora's Mask (N64) | ✓ | — | ✓ |
 | MeleePad | Super Smash Bros. Melee (GameCube) | ✓ + Mac app | Exp. | — |
+| [Montezuma’s Return!](https://github.com/chrissotraidis/montezumasreturn) | Montezuma’s Return! (U.S. Windows V1.29W ISO) | Exp. iPhone/iPad + Mac app + N64 (emulator-tested only) | — | — |
 | NightPad | 007: Nightfire (Xbox) | ✓ | — | — |
 | OpenRCT2 Touch | RollerCoaster Tycoon 2 (PC) | ✓ | — | ✓ |
+| OpenTTDPad | OpenTTD (Transport Tycoon Deluxe) | ✓ | — | ✓ |
 | Ottsel | Jak and Daxter: The Precursor Legacy (PS2) | ✓ + Mac app | — | — |
 | PaperPad | Paper Mario (N64) | ✓ | — | ✓ |
 | RingPad | Sonic Adventure (Dreamcast) | ✓ | — | — |
 | SnapPad | Pokémon Snap (N64) | ✓ + Mac app | — | — |
 | SpaghettiPad | Mario Kart 64 (N64) | ✓ | — | ✓ |
-| SquirrelPad | Conker's Bad Fur Day (N64) | ✓ | Exp. | — |
+| SquirrelPad | Conker's Bad Fur Day (N64) | ✓ | Exp. ³ | — |
 | StarshipPad | Star Fox 64 (N64) | ✓ | — | ✓ |
-| SunPad | Super Mario Sunshine (GameCube) | ✓ + Mac app | Exp. ⁴ | — |
+| SunPad | Super Mario Sunshine (GameCube) | ✓ | — | ✓ |
+| TheftPad | Grand Theft Auto 2 (PC) | ✓ | — | ✓ |
 | TribesPad | Tribes 2 (PC), Starsiege: Tribes and Tribes: Vengeance | ✓ + Mac app | — | ✓ |
 | UTP | Unreal Tournament (PC) | ✓ | — | ✓ |
 
-1. AgePad's current release can stop after Steam updates its files
-   ([agepad#15](https://github.com/chrissotraidis/agepad/pull/15)). Its page says so first.
-2. DarkPad builds from a private copy of PadMint: [steps](docs/GUIDE.md#darkpad-private-github-build).
-3. With HaloPad's own workflow: [steps](docs/GUIDE.md#halopad-xbox-edition-on-github).
-4. KartPad also builds for iPhone/iPad on Linux and Intel Macs (experimental),
-   and its Android game data builds on any of them. SunPad also builds for
+1. DarkPad builds from a private copy of PadMint: [steps](docs/GUIDE.md#darkpad-private-github-build).
+2. With HaloPad's own workflow: [steps](docs/GUIDE.md#halopad-xbox-edition-on-github).
+3. KartPad also builds for iPhone/iPad on Linux and Intel Macs (experimental),
+   and its Android game data builds on any of them. SquirrelPad also builds for
    iPhone/iPad on Linux (experimental).
 
 **Mac only:** Lemonade Remixed (Lemonade Tycoon Deluxe, the 2002 Windows game)
@@ -199,9 +209,11 @@ known problems.
 </details>
 
 <a id="no-mac-build-on-githubs-mac"></a>
-## GitHub Cloud Build (no Mac needed)
+<a id="github-cloud-build-no-mac-needed"></a>
+## Build on GitHub's Mac (no Mac needed)
 
-Seventeen games build on GitHub's Mac. You start the build on GitHub in your
+Twenty-one games build on GitHub's Mac (20 in PadMint's shared workflow plus
+HaloPad's Xbox edition workflow). You start the build on GitHub in your
 browser from any computer, and a free GitHub account is enough. These games take
 your game file inside the app after you install it, so you never upload it.
 
@@ -251,16 +263,13 @@ covers Mac apps, KartPad on Android, HaloPad's signing and installing from Linux
 Everything PadMint makes comes from your copy of the game. Please don't share
 it, and don't ask others for theirs.
 
-## PadMint on your iPhone or iPad
+<a id="padmint-on-your-iphone-or-ipad"></a>
+## The PadMint library on iPhone and iPad
 
-<p align="center">
-  <img src="docs/images/padmint-ios-library.jpg" width="420" alt="PadMint on an iPad: a Continue Playing banner with a Play button, a Your games row and the All games grid, with a green check mark on each installed game">
-</p>
-
-PadMint also comes as an app for iPhone and iPad: one library for the games
-you've built and installed. It doesn't build or download games. You make each
-game on your computer as above, and the app then shows it with a green check
-mark and a Play button.
+The library is PadMint's home screen for your games: every game you've built
+and installed shows up with a green check mark and a Play button. It doesn't
+build or download games. You make each game on your computer as above, and the
+library finds it.
 
 1. Download `PadMint-ios-unsigned.ipa` from the
    [latest release](https://github.com/chrissotraidis/padmint/releases/latest).
@@ -276,13 +285,17 @@ mark and a Play button.
 
 In the app:
 
-- **Three layouts**, switched from the toolbar: a grid with your recently played
-  and installed games, a carousel of 3D boxes you swipe through, and a compact
-  list.
+- **Three layouts**, switched from the toolbar: a grid that opens on the game you
+  played last and your installed games, a carousel of 3D boxes shaped like each
+  console's case that you swipe through, and a compact list.
 - **Search, sorting and console filters**, and a switch to show only installed
   games.
-- **A page for each game** with Play. A game you haven't installed says how to
-  build it with PadMint instead.
+- **A page for each game** with Play, your play history and a link to its port.
+  A game you haven't installed says how to build it with PadMint instead.
+- **Controller support.** With a controller connected, the library works like a
+  console's home screen: the D-pad moves between games, A plays, B goes back
+  and the shoulder buttons switch consoles.
+- **Your own covers.** Long-press any game to use a picture from Photos.
 - TribesPad appears as the three games it holds.
 
 Good to know:
@@ -335,3 +348,6 @@ trademarks of their owners. This repository contains no game data, ROMs, disc
 images or extracted assets. You need your own legally obtained copy of each
 game, and PadMint builds it on your own machine.
 
+## License
+
+PadMint is released under the [MIT License](https://github.com/chrissotraidis/padmint/blob/main/LICENSE).

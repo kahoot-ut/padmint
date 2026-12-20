@@ -279,7 +279,7 @@ These folders can contain private game files; inspect them before removing them.
 
 `windows-*` in a target's `hosts` means **this Windows computer can run the
 build**. It does not create a Windows desktop game. The target still names its
-player device (`ios`, `macos`, `android` or `windows`); an iPhone target built
+player device (for example `ios`, `macos`, `android`, `windows` or `n64`); an iPhone target built
 with Windows tools produces an iPhone/iPad `.ipa`. Label that copy **Build
 here** in the app or release notes, never “Windows version”. A separate **GitHub
 Mac** route means GitHub's macOS runner performs the build after PadMint starts
@@ -436,8 +436,11 @@ same change:
   builds with GitHub Cloud Build).
 - `before_build`: the Homebrew line from the game's README. On a Mac the card then
   says **Needs Xcode + Homebrew**, and the page offers one line with only the missing
-  packages. Without it the card says **Needs Xcode**, and the catalog check fails if the
-  recipe asks players for anything besides Xcode.
+  packages (Homebrew's `rust` counts as present when rustup's `cargo` works). Other
+  lines show only until they're done: `cargo install <program>` until the program is on
+  PATH, and `xcodebuild -downloadComponent MetalToolchain` until `xcrun metal` runs.
+  Without it the card says **Needs Xcode**, and the catalog check fails if the recipe
+  asks players for anything besides Xcode.
 - `host_notes`: one short note per kind of computer (`macos`, `windows` or
   `linux`), with `translations` like `off_mac`. The game page shows it beside the
   build, before setup, for a route's known limit: the six newer Windows routes

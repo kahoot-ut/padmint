@@ -153,7 +153,7 @@ def player_data(lang):
             "self_update": bool(update.platform()), "installed": installed.snapshot()}
 
 
-GITHUB_BUILD_HELP = "https://github.com/chrissotraidis/padmint#github-cloud-build-no-mac-needed"
+GITHUB_BUILD_HELP = "https://github.com/chrissotraidis/padmint#build-on-githubs-mac-no-mac-needed"
 
 
 def elsewhere_card(game, name, targets, lang):
@@ -382,6 +382,11 @@ def phases(events, code):
                 value["state"] = "cancelled" if code == 130 else "failed"
     result = [dict(found[name], id=name) for name in PHASES if name in found]
     return result, list(tool_list.values()), stage
+
+
+# One Open dialog at a time: a second click while the first is still opening
+# would otherwise stack another dialog behind it (issue #295).
+PICKING = threading.Lock()
 
 
 def pick_file(title, folder):
@@ -615,7 +620,12 @@ def make_handler(token, builds, restart=None):
                 form = json.loads(self.rfile.read(length) or b"{}")
                 route, lang = urlparse(self.path).path, self.lang(form)
                 if route == "/api/pick":
-                    path = pick_file(phrase("w_file", lang), cli.player_folder())
+                    if not PICKING.acquire(blocking=False):
+                        return self.reply(200, {"path": None, "available": True})
+                    try:
+                        path = pick_file(phrase("w_file", lang), cli.player_folder())
+                    finally:
+                        PICKING.release()
                     return self.reply(200, {"path": path or None, "available": path is not False})
                 if route == "/api/file":
                     return self.reply(200, {"problem": check_file(form["game"], form["path"], lang)})
@@ -887,9 +897,9 @@ button.main:active:not(:disabled){transform:translateY(1px)}
 @media (max-width:620px){.lib,.item{flex-wrap:wrap}.side{width:100%;justify-content:flex-start;padding-left:calc(52px + .95rem)}#hero{flex-direction:column;align-items:flex-start}}
 
 .card.done{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1.2rem;animation:rise .25s both}
-.card.done>:not(h2):not(.sum){display:none!important}.card.done h2{margin:0;font-size:.95rem;color:var(--muted);font-weight:600}
-.sum{display:none}.card.done .sum{display:flex;align-items:center;gap:.9rem;min-width:0}
-.sum b{color:var(--mint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card.done>:not(h2):not(.sum){display:none!important}.card.done h2{margin:0;font-size:.95rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.sum{display:none}.card.done .sum{display:flex;align-items:center;justify-content:flex-end;gap:.9rem;min-width:0}
+.sum b{color:var(--mint);text-align:right;overflow-wrap:anywhere}
 button.btn.link{background:none;border:0;color:var(--mint);font-weight:650;padding:.2rem .3rem}button.btn.link:hover{text-decoration:underline}
 #nowBox{display:flex;align-items:center;gap:1rem;margin:1.4rem 0 0;padding:1rem 1.1rem;border-radius:16px;cursor:pointer;border:1px solid color-mix(in srgb,var(--mint) 50%,var(--line));background:linear-gradient(100deg,color-mix(in srgb,var(--mint) 16%,var(--panel)),var(--panel));animation:rise .3s both}
 #nowBox.hidden{display:none}#nowBox.failed{border-color:var(--bad)}#nowBox .bar{margin:.45rem 0 0}
@@ -1449,8 +1459,9 @@ async function useFile(path){if(!path)return;const request=++fileRequest,selecte
  $("fileState").textContent="…";const r=await post("/api/file",{game:selected,path});if(request!=fileRequest||sel!=selected)return;reading=false;
  if(r.problem||r.error){$("fileState").className="state bad";$("fileState").textContent=r.problem||r.error}
  else{file=path;editFile=false;$("fileState").className="state ok";$("fileState").textContent="✓ "+fill("file_ok",{file:base(path)});if(dev)await pickDevice(dev)}ready()}
-$("choose").onclick=async()=>{const request=fileRequest,selected=sel;$("fileState").className="state muted";$("fileState").textContent=S.picker_open;
- const r=await post("/api/pick");if(request!=fileRequest||sel!=selected)return;if($("fileState").textContent==S.picker_open)$("fileState").textContent="";
+$("choose").onclick=async()=>{if($("choose").disabled)return;const request=fileRequest,selected=sel;$("fileState").className="state muted";$("fileState").textContent=S.picker_open;
+ $("choose").disabled=true;let r;try{r=await post("/api/pick")}finally{$("choose").disabled=false}
+ if(request!=fileRequest||sel!=selected)return;if($("fileState").textContent==S.picker_open)$("fileState").textContent="";
  if(r.path)useFile(r.path);else if(!r.available){$("typeBox").open=true;$("path").focus()}};
 $("use").onclick=()=>useFile($("path").value.trim().replace(/^["']|["']$/g,""));
 $("make").onclick=async()=>{const action=$("make").dataset.action;if(action=="file"){$("fileBox").scrollIntoView({behavior:"smooth",block:"center"});$("choose").click();return}

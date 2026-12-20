@@ -67,7 +67,7 @@ On a Mac, each game says how much setup it needs:
 | Tag on the page | Games | What you need |
 |---|---|---|
 | **Easiest** | KartPad for Android (Mario Kart Wii) | Any Windows, Mac or Linux computer, an Android phone and the **European** disc. Install the ready-to-play app; PadMint makes its game data. |
-| **Needs Xcode** | BlueWake, SunPad, KartPad for Mac and iPhone, AgePad | A Mac with Apple Silicon and [Xcode](https://apps.apple.com/app/xcode/id497799835), free from the App Store. |
+| **Needs Xcode** | BlueWake, KartPad for Mac and iPhone, AgePad | A Mac with Apple Silicon and [Xcode](https://apps.apple.com/app/xcode/id497799835), free from the App Store. |
 | **Needs Xcode + Homebrew** | Most other games | The same, plus one Homebrew line the page shows with a **Copy** button. |
 
 **On a Windows PC,** KartPad needs no extra setup. GoldenPad, BearBirdPad,
@@ -113,7 +113,7 @@ computers and compared byte for byte before it is published.
 ## More about GitHub Cloud Build
 
 The [README's steps](../README.md#github-cloud-build-no-mac-needed) cover the
-17 games in PadMint's shared workflow. On a phone, tap the panel button to the
+20 games in PadMint's shared workflow. On a phone, tap the panel button to the
 left of **All workflows** to reveal the workflow list. The artifact download is
 separate from the repository's **Code → Download ZIP**; stay signed in to GitHub
 to download it.
@@ -213,7 +213,7 @@ which every game built with PadMint 0.5.34 or newer does.
 
 - A game you built before 0.5.34 still opens from its own icon. Build it again
   and install it over the old one to see it in the library.
-- iOS lets the app ask about 25 games. Seven others say **Tap Play to check**:
+- iOS lets the app ask about 25 games. Nine others say **Tap Play to check**:
   tap Play, and if the game opens, the library remembers it.
 - The eight ready-made apps are listed, but the app can't tell whether they're
   installed.
@@ -304,12 +304,12 @@ nothing to build or download yet.
 <details>
 <summary><strong>Can I build iPhone apps on Windows or Linux?</strong></summary>
 
-Yes. A Windows PC builds nine games itself, experimentally: KartPad, GoldenPad,
-BearBirdPad, BananaPad, SquirrelPad, DinoPad, MeleePad, BlueWake and SunPad.
-Linux builds KartPad and SunPad.
-From either, 17 more build on [GitHub's Mac](../README.md#github-cloud-build-no-mac-needed).
-The other five (AgePad, AnnePad, NightPad, Ottsel and SnapPad) still need an
-Apple Silicon Mac; [Building games on Windows](WINDOWS.md)
+Yes. A Windows PC builds eight games itself, experimentally: KartPad, GoldenPad,
+BearBirdPad, BananaPad, SquirrelPad, DinoPad, MeleePad and BlueWake.
+Linux builds KartPad and SquirrelPad.
+From either, 21 more build on [GitHub's Mac](../README.md#github-cloud-build-no-mac-needed).
+The other six (AgePad, AnnePad, NightPad, Ottsel, RingPad and SnapPad) still
+need an Apple Silicon Mac; [Building games on Windows](WINDOWS.md)
 tracks each one.
 
 </details>
@@ -317,9 +317,9 @@ tracks each one.
 <summary><strong>Can I use a Chromebook?</strong></summary>
 
 Partly, and it hasn't been tested. From the browser you can start GitHub Cloud
-Build for 17 games, but installing on an iPhone or iPad needs Sideloadly on a
+Build for 21 games, but installing on an iPhone or iPad needs Sideloadly on a
 Windows PC or Mac. With ChromeOS's Linux turned on, PadMint for Linux should
-build KartPad, which needs plenty of free space. KartPad's
+build KartPad and SquirrelPad, which need plenty of free space. KartPad's
 [Android download](https://github.com/chrissotraidis/kartpad/releases/latest)
 should install on a Chromebook that runs Android apps.
 

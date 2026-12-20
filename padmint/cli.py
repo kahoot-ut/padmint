@@ -780,7 +780,7 @@ def release_tags(base):
 
 def release_assets(base, tag):
     """(tag, assets) for one release, from its SHA256SUMS."""
-    download = f"{base}/releases/download/{urllib.parse.quote(tag)}"
+    download = f"{base}/releases/download/{urllib.parse.quote(tag, safe='')}"
     try:
         with tools.open_url(f"{download}/SHA256SUMS") as response:
             listed = response.read().decode()
@@ -934,6 +934,8 @@ def _make(game, platform_name, disc, out, ref=None, app=None, jobs=None, results
     version = (read_game_version(source) or {}).get("version") or ref.lstrip("v")
     if target.get("published_app") and app is None:
         name = target["published_app"].format(version=version)
+        if not assets and ref is not None and entry.get("repo_url"):
+            _, assets = release_assets(entry["repo_url"].removesuffix(".git").rstrip("/"), ref)
         print(t("published_app", name=name), flush=True)
         report("app", state="running", name=name, repo=entry["repo_url"])
         app = published_app(name, assets, home / "apps" / game)
@@ -1212,10 +1214,29 @@ def check_program(tool):
             f"{detail} (need {tool['min_version']}+)" if text else tool.get("note") or "not installed")
 
 
+# Homebrew packages a player may already have another way: rustup's cargo stands in for
+# Homebrew's rust, and installing both leaves two Rust toolchains competing on PATH.
+INSTALLED_ELSEWHERE = {"rust": "cargo"}
+
+
+def setup_line_done(line):
+    """Whether a before-build line that isn't brew install has already been run here:
+    cargo install finds its program on PATH, and Xcode's Metal Toolchain answers xcrun."""
+    words = line.split()
+    if words[:2] == ["cargo", "install"] and len(words) > 2:
+        return shutil.which(words[2]) is not None
+    if words == ["xcodebuild", "-downloadComponent", "MetalToolchain"]:
+        try:
+            return subprocess.run(["xcrun", "metal", "--version"], capture_output=True, timeout=30).returncode == 0
+        except (OSError, subprocess.TimeoutExpired):
+            return False
+    return False
+
+
 def before_build(game):
     """On a Mac: the Terminal lines a game's README asks players to run once (catalog
-    "before_build"), and whether Homebrew and each package they install are already here.
-    None elsewhere, or for games that need nothing."""
+    "before_build") that aren't done yet, and whether Homebrew and each package they install
+    are already here. None elsewhere, or for games that need nothing."""
     before = catalog()[game].get("before_build")
     if not before or not host_id().startswith("macos-"):
         return None
@@ -1223,8 +1244,13 @@ def before_build(game):
     opt = Path(brew).resolve().parent.parent / "opt" if brew else None
     names = [name for line in before["commands"] if line.startswith("brew install ")
              for name in line.split()[2:] if not name.startswith("-")]
-    return {"commands": before["commands"], "homebrew": bool(brew),
-            "packages": [{"name": name, "ok": bool(opt and (opt / name).exists())} for name in names]}
+    packages = []
+    for name in names:
+        elsewhere = INSTALLED_ELSEWHERE.get(name)
+        ok = bool(opt and (opt / name).exists()) or bool(elsewhere and shutil.which(elsewhere))
+        packages.append({"name": name, "ok": ok})
+    commands = [line for line in before["commands"] if line.startswith("brew install ") or not setup_line_done(line)]
+    return {"commands": commands, "homebrew": bool(brew), "packages": packages}
 
 
 def published_recipe(game, release=None):
@@ -1483,7 +1509,8 @@ def player_games():
     Windows PC it runs on, and a Mac copy on the Apple Silicon Mac it runs on."""
     host = host_id()
     apple_silicon = host == "macos-arm64"
-    here = {"ios": None, "windows": host.startswith("windows-"), "macos": apple_silicon and not on_android()}
+    here = {"ios": None, "windows": host.startswith("windows-"), "macos": apple_silicon and not on_android(),
+            "n64": apple_silicon and not on_android()}
     games = []
     for game, entry in sorted(catalog().items()):
         here["ios"] = not on_android() and host in ios_build_hosts(entry)
@@ -1542,7 +1569,7 @@ def ios_host_help(entry, lang=None):
 def platform_label(platform_name, lang=None):
     """How the menu names a device: an iPhone copy needs this Mac, or is experimental elsewhere."""
     key = {"android": "android", "ios": "ios_mac" if host_id() == "macos-arm64" else "ios_off_mac",
-           "windows": "windows_here", "macos": "mac_here"}
+           "windows": "windows_here", "macos": "mac_here", "n64": "platform_n64"}
     if platform_name not in key:
         return platform_name
     return phrase(key[platform_name], lang) if lang else t(key[platform_name])
@@ -1927,7 +1954,7 @@ def build_parser():
     get_parser.add_argument("--ref", help="Branch or tag (default: the repository's default branch)")
     make_parser = commands.add_parser("make", help="Make your own copy of a game from your game file")
     make_parser.add_argument("game")
-    make_parser.add_argument("platform", help="android, ios, macos or windows")
+    make_parser.add_argument("platform", help="android, ios, macos, windows or n64")
     make_parser.add_argument("--disc", type=Path, help="Your own game file (when the build reads it)")
     make_parser.add_argument("--out", type=Path, default=Path.cwd(), help="Where to save the result")
     make_parser.add_argument("--jobs", type=int, choices=range(1, 17),
@@ -1960,7 +1987,9 @@ def build_parser():
 
 # Homebrew installs programs here. A Terminal window opened before Homebrew was installed
 # doesn't have them on its PATH, so PadMint would keep saying "not found" after the player
-# installed them; PadMint looks there too (after everything already on PATH).
+# installed them; PadMint looks there too (after everything already on PATH). Rustup puts
+# cargo in ~/.cargo/bin, which only a configured shell adds, so the Mac app and a Finder
+# launch need it added the same way.
 HOMEBREW_BINS = ("/opt/homebrew/bin", "/usr/local/bin")
 
 
@@ -1970,7 +1999,7 @@ def homebrew_on_path(environ=None):
         return
     parts = [part for part in environ.get("PATH", "").split(os.pathsep) if part]
     extra = []
-    for folder in HOMEBREW_BINS:
+    for folder in (*HOMEBREW_BINS, str(Path.home() / ".cargo" / "bin")):
         if folder in parts:
             continue
         try:

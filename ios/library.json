@@ -138,7 +138,7 @@
       "box_art": "https://images.gog-statics.com/f1309e35fc9db9fb4fe280bc3a99c6029b63af50554cbee494ac0bffec444608_glx_vertical_cover.jpg",
       "box_back": "https://images.launchbox-app.com/bcde06e0-42ff-47ab-ba30-676eb7ae739e.jpg",
       "box_spine": null,
-      "link": null,
+      "link": "padmint-caesarpad",
       "checked": false
     },
     {
@@ -166,7 +166,7 @@
       "box_art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812390/library_600x900_2x.jpg",
       "box_back": "https://images.launchbox-app.com/2da5be0e-e80a-44f9-aae1-514f945dd0bc.jpg",
       "box_spine": null,
-      "link": null,
+      "link": "padmint-daggerpad",
       "checked": false
     },
     {
@@ -194,7 +194,7 @@
       "box_art": "https://upload.wikimedia.org/wikipedia/en/3/3a/Diablo_Coverart.png",
       "box_back": "https://images.launchbox-app.com/ac0ae857-cbeb-48b6-97c7-0fcb17bc925e.jpg",
       "box_spine": "https://images.launchbox-app.com/28322126-9208-43d7-a735-bb96d08b1641.jpg",
-      "link": null,
+      "link": "padmint-deviltouch",
       "checked": false
     },
     {
@@ -222,8 +222,22 @@
       "box_art": "https://images.gog-statics.com/bf97d30ca61ed4a8ffbb75380a2a8f59ac3efabdb9cf6c9a397d53a652df9fcb_glx_vertical_cover.jpg",
       "box_back": null,
       "box_spine": null,
-      "link": null,
+      "link": "padmint-emeraldtablet",
       "checked": false
+    },
+    {
+      "id": "etpad",
+      "name": "ETPad",
+      "title": "Wolfenstein: Enemy Territory",
+      "platform": "PC",
+      "game": "Wolfenstein: Enemy Territory (ET: Legacy)",
+      "repo": "https://github.com/chrissotraidis/etpad",
+      "art": "https://raw.githubusercontent.com/chrissotraidis/padmint/main/art/etpad.png",
+      "box_art": "https://raw.githubusercontent.com/chrissotraidis/padmint/main/art/etpad-box.jpg",
+      "box_back": null,
+      "box_spine": null,
+      "link": "padmint-etpad",
+      "checked": true
     },
     {
       "id": "f0x",
@@ -306,7 +320,7 @@
       "box_art": "https://upload.wikimedia.org/wikipedia/en/1/15/Kid_Pix_1.0_About.png",
       "box_back": null,
       "box_spine": null,
-      "link": null,
+      "link": "padmint-kidpad",
       "checked": false
     },
     {
@@ -338,6 +352,20 @@
       "checked": true
     },
     {
+      "id": "montezumasreturn",
+      "name": "Montezuma's Return!",
+      "title": "Montezuma's Return!",
+      "platform": "PC",
+      "game": "Montezuma's Return! (Windows)",
+      "repo": "https://github.com/chrissotraidis/montezumasreturn",
+      "art": "https://raw.githubusercontent.com/chrissotraidis/padmint/main/art/montezumasreturn.png",
+      "box_art": "https://images.launchbox-app.com/2ba3bb9c-21b9-492c-92a7-037f5a8849e2.png",
+      "box_back": "https://images.launchbox-app.com/3fc5e073-97af-4b49-af88-045389c3c1eb.png",
+      "box_spine": null,
+      "link": "padmint-montezumasreturn",
+      "checked": true
+    },
+    {
       "id": "nightpad",
       "name": "NightPad",
       "title": "007: Nightfire",
@@ -366,6 +394,20 @@
       "checked": true
     },
     {
+      "id": "openttdpad",
+      "name": "OpenTTDPad",
+      "title": "OpenTTD",
+      "platform": "PC",
+      "game": "OpenTTD (Transport Tycoon Deluxe)",
+      "repo": "https://github.com/chrissotraidis/OpenTTDPad",
+      "art": "https://raw.githubusercontent.com/chrissotraidis/padmint/main/art/openttdpad.png",
+      "box_art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1536610/library_600x900_2x.jpg",
+      "box_back": null,
+      "box_spine": null,
+      "link": "padmint-openttdpad",
+      "checked": true
+    },
+    {
       "id": "ottsel",
       "name": "Ottsel",
       "title": "Jak and Daxter: The Precursor Legacy",
@@ -391,7 +433,7 @@
       "box_back": "https://images.launchbox-app.com/0edddd5d-4175-423d-8418-9340c9eae803.jpg",
       "box_spine": "https://images.launchbox-app.com/d5755b52-d75c-405d-98e7-20e54526bed3.jpg",
       "link": "padmint-paperpad",
-      "checked": true
+      "checked": false
     },
     {
       "id": "peonpad",
@@ -404,7 +446,7 @@
       "box_art": "https://thumbnails.libretro.com/DOS/Named_Boxarts/Warcraft%20II%20-%20Tides%20of%20Darkness.png",
       "box_back": "https://images.launchbox-app.com/48af818b-5be3-4766-b075-552ef12b7d56.jpg",
       "box_spine": null,
-      "link": null,
+      "link": "padmint-peonpad",
       "checked": false
     },
     {
@@ -419,7 +461,7 @@
       "box_back": "https://images.launchbox-app.com/3c79936a-0aec-4df9-bc55-34284fa00979.jpg",
       "box_spine": "https://images.launchbox-app.com/0ccb6a54-93b1-4233-ac14-3a00e13fcfa4.jpg",
       "link": "padmint-projectreach",
-      "checked": true
+      "checked": false
     },
     {
       "id": "ratouch",
@@ -432,7 +474,7 @@
       "box_art": "https://thumbnails.libretro.com/DOS/Named_Boxarts/Command%20and%20Conquer%20-%20Red%20Alert.png",
       "box_back": "https://images.launchbox-app.com/d5dff873-1b2c-473d-9e90-50c2aec6ae24.jpg",
       "box_spine": null,
-      "link": null,
+      "link": "padmint-ratouch",
       "checked": false
     },
     {
@@ -447,7 +489,7 @@
       "box_back": "https://images.launchbox-app.com/2b08d8da-bc43-4973-89ff-2aa5f1f9c623.jpg",
       "box_spine": null,
       "link": "padmint-ringpad",
-      "checked": true
+      "checked": false
     },
     {
       "id": "snappad",
@@ -520,6 +562,20 @@
       "checked": false
     },
     {
+      "id": "theftpad",
+      "name": "TheftPad",
+      "title": "Grand Theft Auto 2",
+      "platform": "PC",
+      "game": "Grand Theft Auto 2 (PC)",
+      "repo": "https://github.com/chrissotraidis/theftpad",
+      "art": "https://raw.githubusercontent.com/chrissotraidis/padmint/main/art/theftpad.png",
+      "box_art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12180/library_600x900_2x.jpg",
+      "box_back": null,
+      "box_spine": null,
+      "link": "padmint-theftpad",
+      "checked": false
+    },
+    {
       "id": "tribespad",
       "name": "TribesPad",
       "title": "Tribes 2",
@@ -586,7 +642,7 @@
       "box_art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/38410/library_600x900_2x.jpg",
       "box_back": "https://images.launchbox-app.com/dd089bf6-9747-41bd-9c67-162cc3d8c715.jpg",
       "box_spine": "https://images.launchbox-app.com/f625b944-b2b9-41d7-9271-63e81e441990.jpg",
-      "link": null,
+      "link": "padmint-vaultpad",
       "checked": false
     }
   ]
